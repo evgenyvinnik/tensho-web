@@ -516,10 +516,7 @@
     "privacy": {
       "title": "개인정보 보호",
       "policy": "개인정보 처리방침",
-      "policyDesc": "텐쇼가 저장하는 정보와 광고가 수집할 수 있는 정보를 확인합니다",
-      "choices": "개인정보 설정",
-      "choicesDesc": "광고가 데이터를 사용하는 방식을 확인하거나 변경합니다",
-      "choicesError": "개인정보 설정을 열지 못했습니다. 연결을 확인하고 다시 시도하세요."
+      "policyDesc": "텐쇼가 기기에 저장하는 정보를 확인합니다"
     },
     "data": "데이터 및 진행",
     "gameplay": "게임플레이",
@@ -735,16 +732,7 @@
     "emergencyTurn": {
       "buy": "턴 +1",
       "label": "{{cost}}골드로 턴 하나 더 구매",
-      "short": "골드가 부족해요: 턴 추가에는 {{cost}}골드가 필요해요",
-      "watchAd": "광고 보기",
-      "watchAdLabel": "광고를 보고 턴 하나 더 받기",
-      "adPlaying": "광고 재생 중…",
-      "adIncomplete": "광고를 일찍 닫아서 추가 턴이 없습니다.",
-      "adUnavailable": "지금은 볼 수 있는 광고가 없습니다.",
-      "simulatedAd": "광고 (시뮬레이션)",
-      "adCountdown": "{{seconds}}초 후 보상을 받을 수 있습니다",
-      "adReady": "보상 준비 완료",
-      "adClaim": "턴 +1 받기"
+      "short": "골드가 부족해요: 턴 추가에는 {{cost}}골드가 필요해요"
     },
     "decreeDetails": "{{name}} 상세 정보",
     "mahjongHint": "화료! 손패에 완성패가 갖춰졌습니다. 내면 라운드를 클리어합니다.",

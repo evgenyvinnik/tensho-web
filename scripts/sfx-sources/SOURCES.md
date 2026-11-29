@@ -72,7 +72,7 @@ https://opengameart.org/content/50-rpg-sound-effects.
 
 ## Not used: non-commercial recordings
 
-Tensho shows rewarded ads, so it is a commercial game. Recordings licensed
+Tensho uses only licences that allow commercial use. Recordings licensed
 for non-commercial use only (for example CC BY-NC) cannot be used, even with
 credit. A CC BY-NC mahjong recording was tried and removed for that reason.
 

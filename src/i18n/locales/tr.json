@@ -815,10 +815,7 @@
     "privacy": {
       "title": "Gizlilik",
       "policy": "Gizlilik Politikası",
-      "policyDesc": "Tensho'nun neleri sakladığı ve reklamlarının neler toplayabileceği",
-      "choices": "Gizlilik Seçenekleri",
-      "choicesDesc": "Reklamların verilerinizi nasıl kullanabileceğini gözden geçirin veya değiştirin",
-      "choicesError": "Gizlilik Seçenekleri açılamadı. Bağlantınızı kontrol edip tekrar deneyin."
+      "policyDesc": "Tensho'nun cihazınızda neleri sakladığı"
     },
     "data": "Veri ve İlerleme",
     "gameplay": "Oynanış",
@@ -1034,16 +1031,7 @@
     "emergencyTurn": {
       "buy": "+1 hamle",
       "label": "{{cost}} altına bir hamle daha satın al",
-      "short": "Yeterli altın yok: bir hamle daha {{cost}} altın",
-      "watchAd": "Reklam izle",
-      "watchAdLabel": "Bir hamle daha için reklam izle",
-      "adPlaying": "Reklam oynatılıyor…",
-      "adIncomplete": "Reklam erken kapatıldı, ek hamle yok.",
-      "adUnavailable": "Şu anda gösterilecek reklam yok.",
-      "simulatedAd": "Reklam (simülasyon)",
-      "adCountdown": "Ödülün {{seconds}} sn içinde hazır",
-      "adReady": "Ödül hazır",
-      "adClaim": "+1 hamle al"
+      "short": "Yeterli altın yok: bir hamle daha {{cost}} altın"
     },
     "decreeDetails": "{{name}} ayrıntıları",
     "mahjongHint": "Mahjong! Istakanda tam bir el var. Turu geçmek için onu oyna.",

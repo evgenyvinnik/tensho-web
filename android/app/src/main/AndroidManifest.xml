@@ -25,13 +25,6 @@
 
         </activity>
 
-        <!-- Google's sample AdMob app, which serves only test ads. Replace it with
-             the Android app's ID from AdMob together with
-             VITE_ADMOB_INTERSTITIAL_ANDROID in .env.native. -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

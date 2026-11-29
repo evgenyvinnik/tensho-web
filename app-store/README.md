@@ -50,9 +50,8 @@ The headlines and sublines live in that script.
   `https://evgenyvinnik.github.io/tensho-web/privacy/` once deployed.
 - **Support URL:** use a page with real contact details. The privacy policy
   points to `https://github.com/evgenyvinnik/tensho-web/issues`.
-- **App Privacy:** declare the data Google AdMob collects (device ID for
-  advertising, usage and diagnostics). Local saves alone don't make the app
-  "no data collected".
+- **App Privacy:** "Data Not Collected". The app has no ads, analytics or
+  accounts, and saves stay on the device.
 - **Copyright, age rating, review notes and contact:** the copy doesn't fill
   these in.
 - **Name:** check that "Tensho: Mahjong Roguelike" is still free when you create

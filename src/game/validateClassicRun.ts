@@ -253,7 +253,6 @@ const stateFields = {
   tilesRedrawnThisRound: optional(count),
   groupsPlayedThisRound: optional(count),
   emergencyTurnsBoughtThisRound: optional(count),
-  adTurns: optional(object({ actNumber: positive, count })),
   honorDiscardsThisRound: optional(count),
   luckyRolls: optional(luckyRolls),
   lossPreventionScorePenalty: nonnegative,

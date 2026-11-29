@@ -704,10 +704,7 @@
     "privacy": {
       "title": "Privasi",
       "policy": "Kebijakan Privasi",
-      "policyDesc": "Apa yang disimpan Tensho dan apa yang mungkin dikumpulkan iklannya",
-      "choices": "Pilihan Privasi",
-      "choicesDesc": "Tinjau atau ubah cara iklan boleh menggunakan data Anda",
-      "choicesError": "Pilihan Privasi tidak dapat dibuka. Periksa koneksi Anda dan coba lagi."
+      "policyDesc": "Apa yang disimpan Tensho di perangkat Anda"
     },
     "data": "Data & Perkembangan",
     "gameplay": "Permainan",
@@ -923,16 +920,7 @@
     "emergencyTurn": {
       "buy": "+1 giliran",
       "label": "Beli satu giliran lagi seharga {{cost}} emas",
-      "short": "Emas tidak cukup: satu giliran lagi seharga {{cost}}",
-      "watchAd": "Tonton iklan",
-      "watchAdLabel": "Tonton iklan untuk satu giliran lagi",
-      "adPlaying": "Iklan diputar…",
-      "adIncomplete": "Iklan ditutup terlalu cepat, jadi tidak ada giliran tambahan.",
-      "adUnavailable": "Tidak ada iklan yang tersedia saat ini.",
-      "simulatedAd": "Iklan (simulasi)",
-      "adCountdown": "Hadiahmu siap dalam {{seconds}} dtk",
-      "adReady": "Hadiah siap",
-      "adClaim": "Ambil +1 giliran"
+      "short": "Emas tidak cukup: satu giliran lagi seharga {{cost}}"
     },
     "decreeDetails": "Detail {{name}}",
     "mahjongHint": "Mahjong! Rakmu berisi tangan lengkap. Mainkan untuk menuntaskan ronde.",

@@ -10,7 +10,7 @@ Updated November 1, 2026. Audio is now connected to the live application, not ju
   - Kenney "Casino Audio" (CC0): clay-chip clacks played 15–25% slow for every tile action, the hand-played slap and the shop reroll, plus score chips, purchases, sales and card-pack paper.
   - Kenney "RPG Audio" (CC0): real coins for gold earned and spent, and the page flip under the Fate Seal's rin bell.
   - Kenney "Interface Sounds" (CC0) for menu ticks and switches (buttons themselves are silent).
-  - The game shows rewarded ads, so non-commercial licences (CC BY-NC and similar) are off the table even with credit. A CC BY-NC mahjong recording was tried for tiles and removed for that reason.
+  - Tensho uses only licences that allow commercial use, so non-commercial ones (CC BY-NC and similar) are off the table even with credit. A CC BY-NC mahjong recording was tried for tiles and removed for that reason.
 - **Synthesis** for payoffs and refusals: Karplus-Strong koto in the *yo* pentatonic (D E G A B, *in* scale for losses), rin bells and glass, taiko, hyoshigi clappers, a felt thump under landing tiles, and a two-knock woodblock for illegal actions, so refusals never buzz.
 
 Every recording is credited in-game under **Settings → Credits** (title, author and licence; for a CC BY work, also the changes made), in all thirteen languages, although CC0 does not require it. The entries come from `src/config/creditsDefinitions.ts`.

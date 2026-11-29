@@ -320,6 +320,8 @@ function refreshContent(snapshot: Json): Json {
     // never recorded, so the count starts here.
     state.patternPlayCounts ??= []
     delete state.yakuPlayCounts
+    // Extra Turns for a watched ad were retired with the ads.
+    delete state.adTurns
   }
 
   const shop = isRecord(snapshot.shop) ? { ...snapshot.shop } : null

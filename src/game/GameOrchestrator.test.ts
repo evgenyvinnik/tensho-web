@@ -457,7 +457,6 @@ describe('GameOrchestrator', () => {
         expect(game.getEmergencyTurnOffer(), `Stake ${stake}`).toEqual({
           cost: 20,
           affordable: true,
-          adAvailable: false,
         })
       }
     })
@@ -479,7 +478,6 @@ describe('GameOrchestrator', () => {
       expect(game.getEmergencyTurnOffer()).toEqual({
         cost: 20,
         affordable: true,
-        adAvailable: false,
       })
       expect(game.getAvailableActions()).toContain('buyTurn')
     })
@@ -522,7 +520,6 @@ describe('GameOrchestrator', () => {
       expect(game.getEmergencyTurnOffer()).toEqual({
         cost: 20,
         affordable: false,
-        adAvailable: true,
       })
       expect(game.getAvailableActions()).not.toContain('buyTurn')
       const result = game.processAction({ type: 'buyTurn' })
@@ -549,49 +546,6 @@ describe('GameOrchestrator', () => {
       game.processAction({ type: 'play', tileIds: ids })
       // The Needle's single Play ends the round however many Turns remain.
       expect(game.getState().phase).toBe('gameOver')
-    })
-
-    it('grants the Turn for a watched ad when Gold is short, once per Act', () => {
-      const state = lastTurnInAct(2, 5)
-      expect(game.getEmergencyTurnOffer()?.adAvailable).toBe(true)
-      const result = game.processAction({ type: 'adTurn' })
-      expect(result.success).toBe(true)
-      expect(state.handsRemaining).toBe(2)
-      expect(state.gold).toBe(5)
-      // Gold purchases keep their own price ladder.
-      expect(state.emergencyTurnsBoughtThisRound).toBe(0)
-
-      // The next round of the same Act: no second ad Turn.
-      clearRound(game)
-      game.exitShop()
-      state.handsRemaining = 1
-      state.gold = 5
-      expect(game.getEmergencyTurnOffer()).toEqual({
-        cost: 20,
-        affordable: false,
-        adAvailable: false,
-      })
-      expect(game.processAction({ type: 'adTurn' }).success).toBe(false)
-      expect(state.handsRemaining).toBe(1)
-
-      // A new Act brings a new one.
-      advanceToRound(game, 'Boss')
-      advanceRound(game)
-      expect(state.currentAct).toBe(3)
-      state.handsRemaining = 1
-      state.gold = 5
-      expect(game.getEmergencyTurnOffer()?.adAvailable).toBe(true)
-    })
-
-    it('offers no ad Turn while Gold can pay, on White, or in Act 1', () => {
-      lastTurnInAct(2, 100)
-      expect(game.getEmergencyTurnOffer()?.adAvailable).toBe(false)
-      expect(game.processAction({ type: 'adTurn' }).success).toBe(false)
-      lastTurnInAct(3, 0, 1)
-      expect(game.getEmergencyTurnOffer()).toBeNull()
-      expect(game.processAction({ type: 'adTurn' }).success).toBe(false)
-      lastTurnInAct(1, 0)
-      expect(game.getEmergencyTurnOffer()).toBeNull()
     })
   })
 

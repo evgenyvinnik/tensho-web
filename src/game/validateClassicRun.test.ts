@@ -132,17 +132,17 @@ it('saves emergency Turns bought this round, and loads saves from before them', 
   const saved = check(game)
   expect(saved.state.emergencyTurnsBoughtThisRound).toBe(1)
   expect(saved.state.handsRemaining).toBe(2)
-  // An ad Turn is saved with its Act. (check() restored a fresh state.)
-  const restored = game.getState() as OrchestratorState
-  restored.handsRemaining = 1
-  restored.gold = 0
-  expect(game.processAction({ type: 'adTurn' }).success).toBe(true)
-  expect(check(game).state.adTurns).toEqual({ actNumber: 2, count: 1 })
   const legacy = json(saved)
   delete legacy.state.emergencyTurnsBoughtThisRound
   expect(() => parseClassicRunSnapshot(legacy)).not.toThrow()
   legacy.state.emergencyTurnsBoughtThisRound = -1
   expect(() => parseClassicRunSnapshot(legacy)).toThrow()
+})
+
+it('loads a save holding the retired ad-Turn count, dropping it', () => {
+  const saved = json(check(start(7, 2)))
+  Object.assign(saved.state, { adTurns: { actNumber: 2, count: 1 } })
+  expect(parseClassicRunSnapshot(saved).state).not.toHaveProperty('adTurns')
 })
 
 it.each([7, 19, 413, 991, 2026])(

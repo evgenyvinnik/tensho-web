@@ -52,9 +52,11 @@ offered only while the round is still short of its target. A bought Turn
 cannot earn a swift-clear Omen (at most one Turn is ever spare after it) or
 bypass The Needle's single Play.
 
-When Gold is short, the same Turn can be taken for a **watched rewarded
-ad**, once per Act, if ads are configured (off by default; see
-[Rewarded ads](../REWARDED_ADS.md)).
+When Gold was short, the same Turn could also be taken for a **watched
+rewarded ad**, once per Act. That option (`AD_TURNS_PER_ACT`, the `adTurn`
+action and the balance script's `--ad-turns`) was removed on 2026-11-28, when
+the game became free with no ads; the ad notes and the "+ ads" column below
+are historical.
 
 - Rule: `emergencyTurnCost`, `EMERGENCY_TURN_FIRST_ACT`,
   `EMERGENCY_TURN_FIRST_STAKE` and `AD_TURNS_PER_ACT` in

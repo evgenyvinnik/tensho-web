@@ -26,7 +26,7 @@ describe('audio credits', () => {
     }
   })
 
-  it('ships no non-commercial licence, because the game shows ads', () => {
+  it('ships no non-commercial licence', () => {
     for (const credit of SOUND_EFFECT_CREDITS)
       expect(credit.license.name, credit.id).not.toMatch(/\bNC\b/)
   })

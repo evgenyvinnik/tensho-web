@@ -49,13 +49,8 @@ through Info.plist. Keep `UIViewControllerBasedStatusBarAppearance` off,
 because Capacitor's SystemBars plugin shows the bar again at launch otherwise.
 For top spacing, use `var(--safe-top)` and not `env(safe-area-inset-top)`: on
 iPhones with a notch or Dynamic Island, the app adds room below the camera
-(`src/index.css`). Ads (apps only): `src/native/adBreaks.ts` schedules an
-AdMob interstitial after every second Boss, shown on the next screen.
-`admobInterstitials.ts` handles consent, the tracking prompt and loading. They
-use Google's test IDs until each platform's ad unit
-(`VITE_ADMOB_INTERSTITIAL_IOS` / `_ANDROID` in `.env.native`) and app ID
-(`GADApplicationIdentifier` in Info.plist, `APPLICATION_ID` in
-AndroidManifest.xml) are set. See `docs/ANDROID_RELEASE.md` for Google Play.
+(`src/index.css`). The game is free and shows no ads anywhere: no ad SDK, no
+tracking prompt, no consent form. See `docs/ANDROID_RELEASE.md` for Google Play.
 
 ## Testing
 
@@ -277,9 +272,7 @@ is no Skip and no single-tile Discard: a Small or Large round cleared with two
 Turns to spare earns its Omen. On Stake 2+ from Act 2, the last Turn can be
 extended with Gold (`buyTurn`, offered in REDRAW's slot; price
 `emergencyTurnCost` in `playRules.ts`: 10 × Act, doubling per purchase in the
-round) or, when Gold is short, once per Act for a watched rewarded ad
-(`adTurn`; providers in `src/ads/rewardedAds.ts`, off by default; see
-`docs/REWARDED_ADS.md`). See `docs/RULE_RESOLUTION.md`.
+round). See `docs/RULE_RESOLUTION.md`.
 
 ### Five-Layer Authority Hierarchy
 

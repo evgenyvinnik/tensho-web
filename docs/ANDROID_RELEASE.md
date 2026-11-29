@@ -34,15 +34,7 @@ removed. Keep it there until Capacitor moves to AGP 9.
 | Version | `1.0.261102` build `261102.6` | name `1.0.261102-6`, code `26110206` (`scripts/lib/native-versions.mjs`) |
 | Lock and background | `SceneDelegate.swift` sends `appinactive` / `appactive` | `MainActivity.java` sends the same events from `onPause` / `onResume` |
 | Back | none | `src/native/androidBack.ts`: closes the top dialog, popover or reveal, else moves the app to the background; never router history |
-| Tracking prompt | App Tracking Transparency | none (the AdMob plugin reports it authorized) |
-| AdMob app ID | `GADApplicationIdentifier` in `Info.plist` | `com.google.android.gms.ads.APPLICATION_ID` in `AndroidManifest.xml` |
-| Ad unit | `VITE_ADMOB_INTERSTITIAL_IOS` | `VITE_ADMOB_INTERSTITIAL_ANDROID` (both in `.env.native`) |
 | Icons and splash | `Assets.xcassets` | their own Red Dragon tile (masters in `app-store/android/`): adaptive icon on `#123B32`, a themed monochrome layer (Android 13+), legacy square and round PNGs, and a 288 dp splash icon |
-
-Android ships Google's **test** AdMob app and ad unit until both are replaced:
-create an Android app in AdMob, then set its app ID in `AndroidManifest.xml`
-and its interstitial unit as `VITE_ADMOB_INTERSTITIAL_ANDROID` together. A real
-unit under the sample app ID serves nothing.
 
 ## Icons and splash
 
@@ -105,11 +97,9 @@ version rather than re-uploading one.
   1024 × 500 feature graphic, and phone screenshots. **Play rejects the iOS
   screenshots:** a side may be at most twice the other, and 1206 × 2622 is
   2.17 : 1. Compose a 1080 × 1920 set instead.
-- **App content:** privacy policy `https://tensho.app/privacy/`; Ads: yes;
-  Data safety: AdMob collects the advertising ID, approximate location from IP,
-  app interactions and diagnostics, for advertising and analytics, shared with
-  Google; advertising ID: used for advertising; content rating questionnaire;
-  target audience (including children under 13 brings Google's Families rules
-  and restricts ads).
+- **App content:** privacy policy `https://tensho.app/privacy/`; Ads: no;
+  Data safety: no data collected or shared (saves stay on the device);
+  advertising ID: not used; content rating questionnaire; target audience
+  (including children under 13 brings Google's Families rules).
 - **Testing tracks:** internal testing (up to 100 testers, no review) is the
   fastest way to get a build onto your own phone from Play.

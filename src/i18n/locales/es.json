@@ -516,10 +516,7 @@
     "privacy": {
       "title": "Privacidad",
       "policy": "Política de privacidad",
-      "policyDesc": "Qué guarda Tensho y qué pueden recopilar sus anuncios",
-      "choices": "Opciones de privacidad",
-      "choicesDesc": "Revisa o cambia cómo pueden usar tus datos los anuncios",
-      "choicesError": "No se pudieron abrir las opciones de privacidad. Revisa tu conexión e inténtalo de nuevo."
+      "policyDesc": "Qué guarda Tensho en tu dispositivo"
     },
     "data": "Datos y progreso",
     "gameplay": "Jugabilidad",
@@ -735,16 +732,7 @@
     "emergencyTurn": {
       "buy": "+1 turno",
       "label": "Compra un turno más por {{cost}} de oro",
-      "short": "No tienes oro suficiente: un turno más cuesta {{cost}}",
-      "watchAd": "Ver anuncio",
-      "watchAdLabel": "Mira un anuncio para obtener un turno más",
-      "adPlaying": "Reproduciendo anuncio…",
-      "adIncomplete": "El anuncio se cerró antes de tiempo: no hay turno extra.",
-      "adUnavailable": "No hay ningún anuncio disponible ahora.",
-      "simulatedAd": "Anuncio (simulado)",
-      "adCountdown": "Tu recompensa estará lista en {{seconds}} s",
-      "adReady": "Recompensa lista",
-      "adClaim": "Recoger +1 turno"
+      "short": "No tienes oro suficiente: un turno más cuesta {{cost}}"
     },
     "decreeDetails": "Detalles de {{name}}",
     "mahjongHint": "¡Mahjong! Tu atril tiene una mano completa. Juégala para superar la ronda.",

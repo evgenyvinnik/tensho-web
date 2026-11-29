@@ -516,10 +516,7 @@
     "privacy": {
       "title": "Confidentialité",
       "policy": "Politique de confidentialité",
-      "policyDesc": "Ce que Tensho enregistre et ce que ses publicités peuvent collecter",
-      "choices": "Choix de confidentialité",
-      "choicesDesc": "Consultez ou modifiez l'utilisation de vos données par les publicités",
-      "choicesError": "Impossible d'ouvrir les choix de confidentialité. Vérifiez votre connexion et réessayez."
+      "policyDesc": "Ce que Tensho enregistre sur votre appareil"
     },
     "data": "Données et progression",
     "gameplay": "Jeu",
@@ -735,16 +732,7 @@
     "emergencyTurn": {
       "buy": "+1 tour",
       "label": "Acheter un tour de plus pour {{cost}} or",
-      "short": "Pas assez d’or : un tour de plus coûte {{cost}}",
-      "watchAd": "Voir une pub",
-      "watchAdLabel": "Regarder une publicité pour un tour de plus",
-      "adPlaying": "Publicité en cours…",
-      "adIncomplete": "La publicité a été fermée trop tôt : pas de tour supplémentaire.",
-      "adUnavailable": "Aucune publicité disponible pour le moment.",
-      "simulatedAd": "Publicité (simulée)",
-      "adCountdown": "Votre récompense sera prête dans {{seconds}} s",
-      "adReady": "Récompense prête",
-      "adClaim": "Obtenir +1 tour"
+      "short": "Pas assez d’or : un tour de plus coûte {{cost}}"
     },
     "decreeDetails": "Détails : {{name}}",
     "mahjongHint": "Mahjong ! Votre chevalet contient une main complète. Jouez-la pour réussir la manche.",

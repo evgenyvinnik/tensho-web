@@ -516,10 +516,7 @@
     "privacy": {
       "title": "隱私",
       "policy": "隱私權政策",
-      "policyDesc": "了解天翔會儲存哪些內容，以及廣告可能收集哪些資訊",
-      "choices": "隱私選項",
-      "choicesDesc": "查看或變更廣告使用你資料的方式",
-      "choicesError": "無法開啟隱私選項。請檢查網路連線後重試。"
+      "policyDesc": "了解天翔會在你的裝置上儲存哪些內容"
     },
     "data": "資料與進度",
     "gameplay": "遊戲",
@@ -735,16 +732,7 @@
     "emergencyTurn": {
       "buy": "行動 +1",
       "label": "花費 {{cost}} 金幣再購買一次行動",
-      "short": "金幣不足：再購買一次行動需要 {{cost}} 金幣",
-      "watchAd": "看廣告",
-      "watchAdLabel": "觀看廣告再獲得一次行動",
-      "adPlaying": "廣告播放中…",
-      "adIncomplete": "廣告提前關閉，未獲得額外行動。",
-      "adUnavailable": "目前沒有可播放的廣告。",
-      "simulatedAd": "廣告（模擬）",
-      "adCountdown": "{{seconds}} 秒後可領取獎勵",
-      "adReady": "獎勵已就緒",
-      "adClaim": "領取行動 +1"
+      "short": "金幣不足：再購買一次行動需要 {{cost}} 金幣"
     },
     "decreeDetails": "{{name}}詳情",
     "mahjongHint": "和牌！你的手牌已組成一副完整的和牌，打出即可過關。",

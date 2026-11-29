@@ -815,10 +815,7 @@
     "privacy": {
       "title": "Privacy",
       "policy": "Informativa sulla privacy",
-      "policyDesc": "Cosa salva Tensho e cosa possono raccogliere le sue pubblicità",
-      "choices": "Scelte sulla privacy",
-      "choicesDesc": "Rivedi o modifica come le pubblicità possono usare i tuoi dati",
-      "choicesError": "Impossibile aprire le scelte sulla privacy. Controlla la connessione e riprova."
+      "policyDesc": "Cosa salva Tensho sul tuo dispositivo"
     },
     "data": "Dati e progressi",
     "gameplay": "Gioco",
@@ -1034,16 +1031,7 @@
     "emergencyTurn": {
       "buy": "+1 turno",
       "label": "Compra un turno in più per {{cost}} oro",
-      "short": "Oro insufficiente: un turno in più costa {{cost}}",
-      "watchAd": "Guarda pubblicità",
-      "watchAdLabel": "Guarda una pubblicità per un turno in più",
-      "adPlaying": "Pubblicità in corso…",
-      "adIncomplete": "La pubblicità è stata chiusa prima: nessun turno extra.",
-      "adUnavailable": "Nessuna pubblicità disponibile al momento.",
-      "simulatedAd": "Pubblicità (simulata)",
-      "adCountdown": "La ricompensa sarà pronta tra {{seconds}} s",
-      "adReady": "Ricompensa pronta",
-      "adClaim": "Ottieni +1 turno"
+      "short": "Oro insufficiente: un turno in più costa {{cost}}"
     },
     "decreeDetails": "Dettagli di {{name}}",
     "mahjongHint": "Mahjong! Il tuo leggio contiene una mano completa. Giocala per superare il round.",

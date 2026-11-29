@@ -516,10 +516,7 @@
     "privacy": {
       "title": "プライバシー",
       "policy": "プライバシーポリシー",
-      "policyDesc": "天翔が保存する情報と、広告が収集しうる情報を確認します",
-      "choices": "プライバシー設定",
-      "choicesDesc": "広告によるデータの利用方法を確認・変更します",
-      "choicesError": "プライバシー設定を開けませんでした。接続を確認して再試行してください。"
+      "policyDesc": "天翔が端末に保存する情報を確認します"
     },
     "data": "データと進行状況",
     "gameplay": "ゲームプレイ",
@@ -735,16 +732,7 @@
     "emergencyTurn": {
       "buy": "手番+1",
       "label": "金{{cost}}で手番を1つ追加",
-      "short": "金が足りません：手番の追加には金{{cost}}が必要です",
-      "watchAd": "広告を見る",
-      "watchAdLabel": "広告を見て手番を1つ追加",
-      "adPlaying": "広告を再生中…",
-      "adIncomplete": "広告が途中で閉じられたため、手番は追加されません。",
-      "adUnavailable": "現在、表示できる広告がありません。",
-      "simulatedAd": "広告（シミュレーション）",
-      "adCountdown": "あと{{seconds}}秒で報酬を受け取れます",
-      "adReady": "報酬を受け取れます",
-      "adClaim": "手番+1を受け取る"
+      "short": "金が足りません：手番の追加には金{{cost}}が必要です"
     },
     "decreeDetails": "{{name}}の詳細",
     "mahjongHint": "和了！手牌が和了形になっています。打つとラウンドをクリアできます。",

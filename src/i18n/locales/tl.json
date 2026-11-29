@@ -815,10 +815,7 @@
     "privacy": {
       "title": "Privacy",
       "policy": "Patakaran sa Privacy",
-      "policyDesc": "Ano ang iniimbak ng Tensho at ano ang maaaring kolektahin ng mga ad nito",
-      "choices": "Mga Pagpipilian sa Privacy",
-      "choicesDesc": "Suriin o baguhin kung paano magagamit ng mga ad ang iyong data",
-      "choicesError": "Hindi mabuksan ang Mga Pagpipilian sa Privacy. Suriin ang iyong koneksyon at subukang muli."
+      "policyDesc": "Ano ang iniimbak ng Tensho sa iyong device"
     },
     "data": "Data at Progreso",
     "gameplay": "Paglalaro",
@@ -1034,16 +1031,7 @@
     "emergencyTurn": {
       "buy": "+1 turno",
       "label": "Bumili ng isa pang turno sa halagang {{cost}} ginto",
-      "short": "Kulang ang ginto: {{cost}} ang isa pang turno",
-      "watchAd": "Manood ng ad",
-      "watchAdLabel": "Manood ng ad para sa isa pang turno",
-      "adPlaying": "Nagpe-play ang ad…",
-      "adIncomplete": "Isinara nang maaga ang ad, kaya walang dagdag na turno.",
-      "adUnavailable": "Walang available na ad ngayon.",
-      "simulatedAd": "Patalastas (simulasyon)",
-      "adCountdown": "Handa ang gantimpala mo sa loob ng {{seconds}} s",
-      "adReady": "Handa na ang gantimpala",
-      "adClaim": "Kunin ang +1 turno"
+      "short": "Kulang ang ginto: {{cost}} ang isa pang turno"
     },
     "decreeDetails": "Mga detalye ng {{name}}",
     "mahjongHint": "Mahjong! May buong kamay sa rack mo. Laruin ito para malampasan ang round.",

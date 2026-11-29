@@ -18,7 +18,6 @@ import { initializeClassicPersistence } from './game/classicPersistenceApp'
 import { installFloraRevealQueue } from './game/floraRevealQueue'
 import { installDecreeRevealQueue } from './game/decreeRevealQueue'
 import { installOrbRevealQueue } from './game/orbRevealQueue'
-import { scheduleBossAds } from './native/adBreaks'
 import { nativePlatform } from './native/nativePlatform'
 
 // Install persisted Archive, lifetime progression, and achievement tracking
@@ -70,16 +69,9 @@ void nativeStorageReady
     )
   })
 
-// The apps' ads, after every second Boss. The consent and tracking prompts
-// come after the first frame; the website never loads AdMob. The mode check
-// is spelled out (not IS_NATIVE_APP) so the web build drops this import before
-// it splits chunks; otherwise AdMob's code shares a stray chunk with Settings.
+// The mode check is spelled out (not IS_NATIVE_APP) so the web build drops
+// this import before it splits chunks.
 if (import.meta.env.MODE === 'native') {
-  void nativeStorageReady
-    .then(() => import('./native/admobInterstitials'))
-    .then(({ startAdMob }) => startAdMob())
-    .then((ads) => scheduleBossAds(ads))
-    .catch((error: unknown) => console.warn('Ads unavailable', error))
   // Android's Back button closes what is open, else leaves the game.
   void import('./native/androidBack')
     .then(({ handleBackButton }) => handleBackButton())
