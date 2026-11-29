@@ -1,5 +1,31 @@
 # Implementation wrap-up
 
+**Implementation audit — November 7, 2026 (committed November 29):** reviewed
+localization, pack settlement and saved runs.
+
+The audit corrected Chinese browser-language detection (`zh-CN`, `zh-SG` and
+bare `zh` previously selected Traditional Chinese) and Filipino detection
+(`fil`/`fil-PH`, the tag browsers and phones report for Tagalog speakers,
+previously opened English). Route-error and component-error recovery are now
+translated in all 13 languages, and `locales.test.ts` holds the `errors`
+namespace to full parity. This is structural/copy review, not native-speaker
+review.
+
+It also reproduced an Emperor pack failure: a generated Decree could take the
+last slot before the next selected reward, leaving a resolved-but-pending pack
+that could neither close nor resume. Pack preflight now reserves Decree slots
+for Judgment and Immortal (including a Fool copying one) and follows the Fool's
+copy history in choice order. If a reward still fails while settling, pack
+confirmation restores the exact paid checkpoint, including random cursors and
+item counters, discards that operation's notifications and retires the stale
+shop handle, so the player can choose again. Unexpected exceptions roll back
+the same way before being rethrown. `ShopSession.test.ts`, `EventBus.test.ts`
+and `e2e/pack-recovery.spec.ts` (part of `test:acceptance`) cover it.
+
+The iOS target now ships the Preferences plugin's UserDefaults privacy
+declaration (`PrivacyInfo.xcprivacy`). The audit's ad-consent and iOS
+tracking-prompt work was dropped on November 28, when all ads were removed.
+
 **October 25 local follow-up:** Approved shorter campaign: six Acts / 18 rounds,
 gentler late targets, localized Tea House journey and Decree-building guidance,
 and an explicit illustrated victory before optional Endless. This is a local

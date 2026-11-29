@@ -60,13 +60,12 @@ bun run format
 
 ## Tech Stack
 
-- **React 19** — UI framework with experimental React Compiler
+- **React 19** — UI framework (React Compiler is installed but disabled)
 - **TypeScript** — Strict mode type safety
-- **Vite 6** — Build tool with HMR
+- **Vite 8** — Build tool with HMR
 - **Tailwind CSS v4** — Utility-first styling
 - **React Spring** — Physics-based animations
 - **Zustand** — Lightweight state management
-- **TanStack Query** — Data fetching & caching
 - **i18next** — Internationalization (13 locales)
 - **Vitest** — Unit testing framework
 - **Playwright** — E2E browser testing
