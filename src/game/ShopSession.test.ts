@@ -24,6 +24,7 @@ import type { BlessingPack, Decree } from '../systems/types'
 import { FlowerType, Tile, TileSuit } from '../core/Tile'
 import { EnhancementType } from '../core/TileModifier'
 import { firstSealTargets } from '../gameplay/wallSeals'
+import { runRandom } from './RunRandom'
 
 // Explicit integration fixtures: these isolate transactions, not progression balance.
 function visit(style = 'green_felt', afterBoss = false) {
@@ -400,6 +401,182 @@ describe('run-owned shop transactions', () => {
     expect(shop.pendingPack).toBeNull()
     expect(shop.confirmPack([0]).success).toBe(false)
     expect(state.gold).toBe(92)
+  })
+
+  it.each(['seal_of_the_immortal', 'seal_of_the_fool'])(
+    'reserves Decree slots for Judgment followed by %s before granting any reward',
+    (secondSeal) => {
+      const { game, shop, state } = visit()
+      game.setConsumableUnlockResolver(() => true)
+      const catalog = ALL_DECREES.filter((decree) => !decree.flowerRequirement)
+      while (state.decreeSystem.getAvailableSlots() > 1)
+        state.decreeSystem.acquireDecree(catalog.shift()!)
+      const { offer, pack } = packFixture(game, [
+        sealContent(seal('seal_of_judgment')),
+        sealContent(seal(secondSeal)),
+      ])
+      expect(shop.purchase(offer.id).success).toBe(true)
+      const before = JSON.stringify(game.captureRun())
+      const expected = {
+        success: false,
+        reason: 'sealUnusable',
+        detail: 'No room for Decree',
+      }
+      expect(shop.validatePackSelection([0, 1])).toEqual(expected)
+      expect(shop.confirmPack([0, 1])).toEqual(expected)
+      expect(JSON.stringify(game.captureRun())).toBe(before)
+      expect(pack.isResolved).toBe(false)
+      expect(shop.confirmPack([0]).success).toBe(true)
+      expect(shop.pendingPack).toBeNull()
+    }
+  )
+
+  it('lets a pack Seal establish the Fool’s copy history without changing the live run during validation', () => {
+    const { game, shop, state } = visit()
+    const { offer } = packFixture(game, [
+      sealContent(seal('seal_of_the_hermit')),
+      sealContent(seal('seal_of_the_fool')),
+    ])
+    expect(shop.purchase(offer.id).success).toBe(true)
+    const before = JSON.stringify(game.captureRun())
+    expect(shop.validatePackSelection([0, 1])).toEqual({ success: true })
+    expect(JSON.stringify(game.captureRun())).toBe(before)
+    expect(shop.confirmPack([0, 1])).toEqual({ success: true })
+    expect(state.gold).toBe(132)
+    expect(state.fateSealSystem.getLastUsedConsumable()?.id).toBe(
+      'seal_of_the_hermit'
+    )
+    expect(shop.pendingPack).toBeNull()
+  })
+
+  it('rolls back a random Seal that consumes a later pack reward’s Decree slot', () => {
+    const { game, shop, state } = visit()
+    const catalog = ALL_DECREES.filter((decree) => !decree.flowerRequirement)
+    while (state.decreeSystem.getAvailableSlots() > 1)
+      state.decreeSystem.acquireDecree(catalog.shift()!)
+    const { offer } = packFixture(game, [
+      sealContent(seal('seal_of_the_emperor')),
+      sealContent(seal('seal_of_judgment')),
+    ])
+    expect(shop.purchase(offer.id).success).toBe(true)
+    vi.spyOn(FateSealSystem, 'getRandomFateSeal')
+      .mockReturnValueOnce(FATE_SEALS.seal_of_judgment)
+      .mockReturnValueOnce(FATE_SEALS.seal_of_the_hermit)
+    const acquired = vi.fn()
+    const decrees = vi.fn()
+    const used = vi.fn()
+    const gold = vi.fn()
+    eventBus.on('consumableAcquired', acquired)
+    eventBus.on('decreeAcquired', decrees)
+    eventBus.on('fateSealUsed', used)
+    eventBus.on('goldChanged', gold)
+    const before = game.captureRun()
+    expect(shop.validatePackSelection([0, 1])).toEqual({ success: true })
+    expect(shop.confirmPack([0, 1])).toEqual({
+      success: false,
+      reason: 'invalidSelection',
+    })
+    expect(game.captureRun()).toEqual(before)
+    for (const observer of [acquired, decrees, used, gold])
+      expect(observer).not.toHaveBeenCalled()
+    expect(game.shop).not.toBe(shop)
+    expect(game.shop.pendingPack?.isResolved).toBe(false)
+    expect(shop.reroll()).toEqual({ success: false, reason: 'unavailable' })
+    expect(shop.confirmPack([1])).toEqual({
+      success: false,
+      reason: 'unavailable',
+    })
+    expect(shop.close()).toBe(false)
+    expect(game.captureRun()).toEqual(before)
+    // The retained paid pack survives a JSON save/resume, then settles once.
+    game.restoreRun(JSON.parse(JSON.stringify(game.captureRun())))
+    expect(game.captureRun()).toEqual(before)
+    expect(game.shop.confirmPack([1])).toEqual({ success: true })
+    expect(acquired).toHaveBeenCalledOnce()
+    expect(decrees).toHaveBeenCalledOnce()
+    expect(used).toHaveBeenCalledOnce()
+    expect(game.shop.pendingPack).toBeNull()
+    expect(game.shop.confirmPack([1]).success).toBe(false)
+    expect(decrees).toHaveBeenCalledOnce()
+  })
+
+  it.each([false, true])(
+    'restores wall edits and random cursors on a late reward failure (unexpected throw: %s)',
+    (unexpected) => {
+      const { game, shop } = visit()
+      const { offer } = packFixture(game, [
+        sealContent(seal('seal_of_manzu')),
+        sealContent(seal('seal_of_glass')),
+      ])
+      const bamboo = game
+        .getSealableWallTiles()
+        .filter((tile) => tile.suit === TileSuit.Souzu)
+      const targets = { 0: [bamboo[0].id], 1: [bamboo[1].id] }
+      expect(shop.purchase(offer.id).success).toBe(true)
+      const before = game.captureRun()
+      const apply = game.applyFateSeal.bind(game)
+      const unexpectedError = new Error('Unexpected reward failure')
+      vi.spyOn(game, 'applyFateSeal').mockImplementation(
+        (item, source, ids) => {
+          if (unexpected && item.id === 'seal_of_glass') throw unexpectedError
+          const granted = apply(item, source, ids)
+          if (item.id === 'seal_of_manzu') {
+            // Fault injection: an intervening effect removes the next target.
+            // Exercise the real tile destruction and random stream, not a no-op.
+            runRandom.next('consumables')
+            apply(seal('seal_of_release'), 'generated', [bamboo[1].id])
+          }
+          return granted
+        }
+      )
+      const used = vi.fn()
+      eventBus.on('fateSealUsed', used)
+      if (unexpected)
+        expect(() => shop.confirmPack([0, 1], targets)).toThrow(unexpectedError)
+      else
+        expect(shop.confirmPack([0, 1], targets)).toEqual({
+          success: false,
+          reason: 'invalidSelection',
+        })
+      expect(game.captureRun()).toEqual(before)
+      expect(used).not.toHaveBeenCalled()
+      expect(game.shop.pendingPack?.isResolved).toBe(false)
+      vi.restoreAllMocks()
+      expect(game.shop.confirmPack([0, 1], targets)).toEqual({ success: true })
+      expect(used).toHaveBeenCalledTimes(2)
+      expect(game.shop.pendingPack).toBeNull()
+    }
+  )
+
+  it('reports both errors when a failed pack cannot be rolled back', () => {
+    const { game, shop } = visit()
+    const { offer } = packFixture(game, [
+      sealContent(seal('seal_of_manzu')),
+      sealContent(seal('seal_of_glass')),
+    ])
+    const bamboo = game
+      .getSealableWallTiles()
+      .filter((tile) => tile.suit === TileSuit.Souzu)
+    expect(shop.purchase(offer.id).success).toBe(true)
+    const settleError = new Error('Unexpected reward failure')
+    const restoreError = new Error('Rollback failed')
+    vi.spyOn(game, 'applyFateSeal').mockImplementation(() => {
+      throw settleError
+    })
+    vi.spyOn(game, 'restoreRun').mockImplementation(() => {
+      throw restoreError
+    })
+    let thrown: unknown
+    try {
+      shop.confirmPack([0, 1], { 0: [bamboo[0].id], 1: [bamboo[1].id] })
+    } catch (error) {
+      thrown = error
+    }
+    expect(thrown).toBeInstanceOf(AggregateError)
+    expect((thrown as AggregateError).errors).toEqual([
+      settleError,
+      restoreError,
+    ])
   })
 
   it('frees a slot for both Decrees of an open Mega pack when an owned one is sold', () => {

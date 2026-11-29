@@ -421,10 +421,16 @@ export function getConsumableInstanceCounter(): number {
 }
 
 /** Retain higher live counters when returning from another mode. */
-export function restoreConsumableInstanceCounter(counter: number): void {
+export function restoreConsumableInstanceCounter(
+  counter: number,
+  exact = false
+): void {
   if (!Number.isSafeInteger(counter) || counter < 0)
     throw new Error('Invalid consumable instance counter')
-  consumableInstanceCounter = Math.max(consumableInstanceCounter, counter)
+  // Only a rolled-back transaction may rewind unobserved allocations.
+  consumableInstanceCounter = exact
+    ? counter
+    : Math.max(consumableInstanceCounter, counter)
 }
 export function generateConsumableInstanceId(): string {
   return `consumable-${++consumableInstanceCounter}-${Date.now()}`

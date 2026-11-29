@@ -559,10 +559,11 @@ export function getTileIdCounter(): number {
 }
 
 /** Never reuse an ID allocated by another live mode or a preview. */
-export function restoreTileIdCounter(counter: number): void {
+export function restoreTileIdCounter(counter: number, exact = false): void {
   if (!Number.isSafeInteger(counter) || counter < 0)
     throw new Error('Invalid tile instance counter')
-  tileIdCounter = Math.max(tileIdCounter, counter)
+  // Only a rolled-back transaction may rewind unobserved allocations.
+  tileIdCounter = exact ? counter : Math.max(tileIdCounter, counter)
 }
 
 export function generateTileId(): string {

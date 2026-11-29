@@ -16,7 +16,7 @@ import { runRandom } from './RunRandom'
 import { FlowerSystem } from '../systems/FlowerSystem'
 import { acceptsFlowerCatalyst } from '../systems/flowerCatalysts'
 import type { BlessingPack, Decree, ImperialCharter } from '../systems/types'
-import type { FateSeal } from '../systems/FateSealSystem'
+import { FateSealSystem, type FateSeal } from '../systems/FateSealSystem'
 import type { CelestialOrb } from '../systems/CelestialOrbSystem'
 import type { VoidScript } from '../systems/VoidScriptSystem'
 import { Tile } from '../core/Tile'
@@ -70,6 +70,9 @@ const fail = (
   detail === undefined
     ? { success: false, reason }
     : { success: false, reason, detail }
+
+/** A checked reward became unusable after an earlier pack reward settled. */
+class PackRewardSettlementFailure extends Error {}
 
 export interface ShopSessionState {
   teaHouse: ReturnType<TeaHouseSystem['toSerializedState']>
@@ -197,19 +200,24 @@ export class ShopSession {
 
   private available(): boolean {
     const state = this.game.getState()
-    return state.isRunActive && state.phase === 'shop'
+    return (
+      this.game.shop === this && state.isRunActive && state.phase === 'shop'
+    )
   }
 
   private notify(): void {
     eventBus.emit('shopUpdated', { isOpen: this.opened })
   }
 
-  private operate(operation: () => ShopResult): ShopResult {
+  private operate(
+    operation: () => ShopResult,
+    discardEventsOnError = false
+  ): ShopResult {
     if (this.busy || !this.opened || !this.available())
       return fail('unavailable')
     this.busy = true
     try {
-      return eventBus.batch(operation)
+      return eventBus.batch(operation, { discardOnError: discardEventsOnError })
     } finally {
       this.busy = false
     }
@@ -288,7 +296,7 @@ export class ShopSession {
 
   /** The orchestrator calls this before advancing; never abandon paid choices. */
   close(): boolean {
-    if (this.busy || this.pending) return false
+    if (this.game.shop !== this || this.busy || this.pending) return false
     this.opened = false
     this.notify()
     return true
@@ -381,26 +389,46 @@ export class ShopSession {
   /**
    * Why these Seals could not be used in order, or null. Each is checked
    * against the wall the Seals before it leave, so a Mega pack's second Seal
-   * cannot aim at a tile the first destroys. Without targets, it asks only
-   * whether each Seal has anything to work on.
+   * cannot aim at a tile the first destroys. Reserve slots for generated
+   * Decrees and track copy history in choice order as well. Without targets,
+   * this asks only whether each Seal has anything to work on.
    */
   private sealFailure(
     rewards: Reward[],
     gold = this.game.getState().gold
   ): Extract<ShopResult, { success: false }> | null {
-    let wall: readonly Tile[] = this.game.getState().wallTemplate
+    const state = this.game.getState()
+    let wall: readonly Tile[] = state.wallTemplate
+    let decreeSlots = state.decreeSystem.getAvailableSlots()
+    const fateSealSystem = new FateSealSystem()
+    const previous = state.fateSealSystem.getLastUsedConsumable()
+    if (previous) fateSealSystem.setLastUsedConsumable(previous)
     for (const reward of rewards) {
+      if (reward.type === 'CelestialOrb')
+        fateSealSystem.setLastUsedConsumable(reward.data as CelestialOrb)
       if (reward.type !== 'FateSeal') continue
       const seal = reward.data as FateSeal
       const error = this.game.validateWallSeal(seal, reward.targets, {
         gold,
         wall,
+        decreeSlots,
+        fateSealSystem,
       })
       if (error)
         return error.includes('max level')
           ? fail('maxLevel')
           : fail('sealUnusable', error)
       if (reward.targets) wall = wallAfterSeal(seal, wall, reward.targets)
+      const effectiveSeal =
+        seal.effect.type === 'duplicate_consumable'
+          ? fateSealSystem.getLastUsedConsumable()
+          : seal
+      if (
+        effectiveSeal?.id === 'seal_of_judgment' ||
+        effectiveSeal?.id === 'seal_of_the_immortal'
+      )
+        decreeSlots--
+      fateSealSystem.setLastUsedConsumable(seal)
     }
     return null
   }
@@ -667,25 +695,47 @@ export class ShopSession {
 
   /** Claim a pack's choice; each chosen Seal is used on its `targets`. */
   confirmPack(indices: number[], targets: PackSealTargets = {}): ShopResult {
-    return this.operate(() => {
-      const validation = this.validatePackSelection(indices, targets)
-      if (!validation.success) return validation
-      const pack = this.pending!
-      const rewards = this.packRewards(pack, indices, targets)
-      for (const index of [...pack.selectedIndices])
-        this.packs.deselectContent(pack.pack.id, index)
-      for (const index of indices) this.packs.selectContent(pack.pack.id, index)
-      const contents = this.packs.confirmSelection(pack.pack.id)
-      if (contents.length !== indices.length)
-        throw new Error('Validated pack selection could not be settled')
-      for (const reward of rewards) {
-        if (!this.grant(reward, 'pack_open'))
-          throw new Error('Validated pack reward could not be granted')
+    // The rollback checkpoint below cannot be taken while an event is being
+    // delivered or batched, so a pack is never confirmed from inside one.
+    if (this.busy || eventBus.isBusy) return fail('unavailable')
+    const validation = this.validatePackSelection(indices, targets)
+    if (!validation.success) return validation
+    // Random generated Seals can invalidate a later choice after preflight.
+    // Keep the already-paid pack, all inventory and the random cursor intact
+    // if that happens. No reward notification escapes the failed operation.
+    const before = this.game.captureRun()
+    try {
+      return this.operate(() => {
+        const pack = this.pending!
+        const rewards = this.packRewards(pack, indices, targets)
+        for (const index of [...pack.selectedIndices])
+          this.packs.deselectContent(pack.pack.id, index)
+        for (const index of indices)
+          this.packs.selectContent(pack.pack.id, index)
+        const contents = this.packs.confirmSelection(pack.pack.id)
+        if (contents.length !== indices.length)
+          throw new Error('Validated pack selection could not be settled')
+        for (const reward of rewards) {
+          if (!this.grant(reward, 'pack_open'))
+            throw new PackRewardSettlementFailure()
+        }
+        this.pending = null
+        this.notify()
+        return OK
+      }, true)
+    } catch (error) {
+      try {
+        this.game.restoreRun(before, { rollback: true })
+      } catch (restoreError) {
+        // Keep the failure that started the rollback alongside its own.
+        throw new AggregateError(
+          [error, restoreError],
+          'Pack settlement failed and could not be rolled back'
+        )
       }
-      this.pending = null
-      this.notify()
-      return OK
-    })
+      if (!(error instanceof PackRewardSettlementFailure)) throw error
+      return fail('invalidSelection')
+    }
   }
 
   skipPack(): ShopResult {

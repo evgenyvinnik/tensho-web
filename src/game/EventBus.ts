@@ -397,12 +397,20 @@ export class EventBus {
   }
 
   /** Defer notifications until a synchronous state change is fully settled.
-   * This is notification batching, not rollback for a throwing operation.
+   * A caller that rolls back its own state can discard this batch's events on
+   * failure; events queued by an enclosing batch are preserved.
    */
-  batch<T>(operation: () => T): T {
+  batch<T>(
+    operation: () => T,
+    options: { discardOnError?: boolean } = {}
+  ): T {
+    const pendingStart = this.pendingEmissions.length
     this.batchDepth++
     try {
       return operation()
+    } catch (error) {
+      if (options.discardOnError) this.pendingEmissions.splice(pendingStart)
+      throw error
     } finally {
       this.batchDepth--
       if (this.batchDepth === 0) {

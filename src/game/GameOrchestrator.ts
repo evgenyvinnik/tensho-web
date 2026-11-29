@@ -521,7 +521,10 @@ export class GameOrchestrator {
   }
 
   /** Internal typed restore. Stage every subsystem before touching the live run. */
-  restoreRun(saved: ClassicRunSnapshot): void {
+  restoreRun(
+    saved: ClassicRunSnapshot,
+    options: { rollback?: boolean } = {}
+  ): void {
     this.assertCheckpointBoundary()
     if (saved.version !== 4) throw new Error('Unsupported Classic run snapshot')
     for (const counter of [
@@ -581,8 +584,11 @@ export class GameOrchestrator {
     this.config = config
     this.runtimeItemCounter = saved.runtimeItemCounter
     runRandom.restore(random.toState())
-    restoreTileIdCounter(saved.tileIdCounter)
-    restoreConsumableInstanceCounter(saved.consumableInstanceCounter)
+    restoreTileIdCounter(saved.tileIdCounter, options.rollback)
+    restoreConsumableInstanceCounter(
+      saved.consumableInstanceCounter,
+      options.rollback
+    )
     restoreMetaProgressionRunContext(meta)
     useOmenStore.setState(omens)
     // A run saved before Lucky rolls were kept rolls its Lucky tiles now.
@@ -2798,9 +2804,15 @@ export class GameOrchestrator {
   validateWallSeal(
     seal: FateSeal,
     targets?: readonly string[],
-    options: { gold?: number; wall?: readonly Tile[] } = {}
+    options: {
+      gold?: number
+      wall?: readonly Tile[]
+      decreeSlots?: number
+      fateSealSystem?: FateSealSystem
+    } = {}
   ): string | null {
     const wall = options.wall ?? this.state.wallTemplate
+    const fateSealSystem = options.fateSealSystem ?? this.state.fateSealSystem
     const targetError = wallSealTargetError(seal, wall, targets)
     if (targetError) return targetError
     if (
@@ -2810,7 +2822,7 @@ export class GameOrchestrator {
       return 'All Yaku are already at max level'
     // The Fool's copy is used as it is made, so it must be able to work now.
     if (seal.effect.type === 'duplicate_consumable') {
-      const copy = this.state.fateSealSystem.getLastUsedConsumable()
+      const copy = fateSealSystem.getLastUsedConsumable()
       if (copy?.type === 'FateSeal') {
         const copyError = this.validateWallSeal(copy as FateSeal, undefined, {
           ...options,
@@ -2825,11 +2837,15 @@ export class GameOrchestrator {
     const context = {
       ...this.createFateSealContext(seal, selected),
       currentGold: options.gold ?? this.state.gold,
+      getAvailableSlots: () =>
+        seal.id === 'seal_of_judgment' || seal.id === 'seal_of_the_immortal'
+          ? (options.decreeSlots ?? this.state.decreeSystem.getAvailableSlots())
+          : Number.POSITIVE_INFINITY,
     }
     // Before the player has chosen, a Seal that takes tiles needs only some
     // tile it can change, which the wall check above has found.
     if (!targets && consumableTargetRange(seal.effect).max > 0) return null
-    return this.state.fateSealSystem.validateUse(seal, context)
+    return fateSealSystem.validateUse(seal, context)
   }
 
   /**
