@@ -2506,6 +2506,9 @@
     "remaining": "sisa {{count}}"
   },
   "errors": {
+    "pageNotFound": "Halaman Tidak Ditemukan",
+    "pageNotFoundDesc": "Halaman yang Anda cari tidak ada.",
+    "statusCode": "Kesalahan {{status}}",
     "failedToLoad": "Gagal memuat komponen",
     "stackTrace": "Jejak tumpukan:",
     "componentStack": "Tumpukan komponen:",

@@ -3027,6 +3027,9 @@
     "remaining": "осталось {{count}}"
   },
   "errors": {
+    "pageNotFound": "Страница не найдена",
+    "pageNotFoundDesc": "Страница, которую вы ищете, не существует.",
+    "statusCode": "Ошибка {{status}}",
     "failedToLoad": "Не удалось загрузить компонент",
     "stackTrace": "Трассировка стека:",
     "componentStack": "Стек компонентов:",

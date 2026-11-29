@@ -2793,6 +2793,9 @@
     "remaining": "{{count}} remaining"
   },
   "errors": {
+    "pageNotFound": "Page Not Found",
+    "pageNotFoundDesc": "The page you're looking for doesn't exist.",
+    "statusCode": "Error {{status}}",
     "failedToLoad": "Failed to load component",
     "stackTrace": "Stack trace:",
     "componentStack": "Component stack:",

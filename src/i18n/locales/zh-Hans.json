@@ -2278,6 +2278,9 @@
     "remaining": "还剩 {{count}}"
   },
   "errors": {
+    "pageNotFound": "找不到页面",
+    "pageNotFoundDesc": "您要查找的页面不存在。",
+    "statusCode": "错误 {{status}}",
     "failedToLoad": "组件加载失败",
     "stackTrace": "堆栈追踪：",
     "componentStack": "组件堆栈：",

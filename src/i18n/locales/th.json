@@ -3025,6 +3025,9 @@
     "remaining": "เหลืออีก {{count}}"
   },
   "errors": {
+    "pageNotFound": "ไม่พบหน้า",
+    "pageNotFoundDesc": "หน้าที่คุณกำลังค้นหาไม่มีอยู่",
+    "statusCode": "ข้อผิดพลาด {{status}}",
     "failedToLoad": "โหลดคอมโพเนนต์ไม่สำเร็จ",
     "stackTrace": "การติดตามสแตก:",
     "componentStack": "สแตกคอมโพเนนต์:",

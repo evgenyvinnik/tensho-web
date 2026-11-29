@@ -2278,6 +2278,9 @@
     "remaining": "残り {{count}}"
   },
   "errors": {
+    "pageNotFound": "ページが見つかりません",
+    "pageNotFoundDesc": "お探しのページは存在しません。",
+    "statusCode": "エラー {{status}}",
     "failedToLoad": "コンポーネントの読み込みに失敗しました",
     "stackTrace": "スタックトレース:",
     "componentStack": "コンポーネントスタック:",

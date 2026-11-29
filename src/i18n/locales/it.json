@@ -3025,6 +3025,9 @@
     "remaining": "ne mancano {{count}}"
   },
   "errors": {
+    "pageNotFound": "Pagina non trovata",
+    "pageNotFoundDesc": "La pagina che cerchi non esiste.",
+    "statusCode": "Errore {{status}}",
     "failedToLoad": "Impossibile caricare il componente",
     "stackTrace": "Traccia dello stack:",
     "componentStack": "Stack dei componenti:",

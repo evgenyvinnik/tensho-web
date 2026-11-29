@@ -700,6 +700,7 @@ it('supplies every interface string and interpolation token in every locale', ()
   visit(en)
   const tokens = (text: string) =>
     [...new Set(text.match(/\{\{[^}]+\}\}/g) ?? [])].sort()
+  const problems: string[] = []
   for (const [language, locale] of Object.entries(LOCALES)) {
     for (const [path, english] of entries) {
       const translated = path.reduce<unknown>(
@@ -707,10 +708,16 @@ it('supplies every interface string and interpolation token in every locale', ()
         locale
       )
       const label = `${language}:${path.join('.')}`
-      expect(translated, label).toBeTypeOf('string')
-      expect(tokens(translated as string), label).toEqual(tokens(english))
+      if (typeof translated !== 'string' || !translated.trim()) {
+        problems.push(`${label} is missing or empty`)
+      } else if (
+        JSON.stringify(tokens(translated)) !== JSON.stringify(tokens(english))
+      ) {
+        problems.push(`${label} has different interpolation values`)
+      }
     }
   }
+  expect(problems).toEqual([])
 })
 
 describe('locale item translations', () => {
@@ -918,6 +925,7 @@ describe('translation script purity', () => {
  * rot, so these namespaces are held to exact parity with English.
  */
 const FULLY_TRANSLATED_PATHS = [
+  'errors',
   'gameplay.coach',
   'flora',
   'patterns',

@@ -465,13 +465,14 @@ export function ComponentErrorBoundary({
   children: ReactNode
   fallback?: ReactNode
 }) {
+  const { t } = useTranslation()
   return (
     <ErrorBoundary
       variant="inline"
       fallback={
         fallback || (
           <div className="p-4 bg-red-900/20 border border-red-500/30 rounded-lg text-center">
-            <p className="text-red-400 text-sm">Failed to load component</p>
+            <p className="text-red-400 text-sm">{t('errors.failedToLoad')}</p>
           </div>
         )
       }

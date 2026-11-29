@@ -120,6 +120,23 @@ const resources = {
   en: { translation: en },
 }
 
+/**
+ * Map browser tags onto the game's language codes before i18next matches them:
+ * Chinese region tags pick a script, and Filipino (`fil`, the tag browsers and
+ * phones report for Tagalog speakers) opens the Tagalog catalog.
+ */
+function normalizeDetectedLanguage(language: string): string {
+  const [base, ...parts] = language.replace(/_/g, '-').toLowerCase().split('-')
+  if (base === 'fil') return 'tl'
+  if (base !== 'zh') return language
+  // An explicit script takes precedence over the region (e.g. zh-Hans-TW).
+  if (parts.includes('hans')) return 'zh-Hans'
+  if (parts.includes('hant')) return 'zh-Hant'
+  return parts.some((part) => ['tw', 'hk', 'mo'].includes(part))
+    ? 'zh-Hant'
+    : 'zh-Hans'
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -133,6 +150,7 @@ i18n
       order: ['localStorage', 'navigator', 'htmlTag'],
       lookupLocalStorage: 'tensho-language',
       caches: ['localStorage'],
+      convertDetectedLanguage: normalizeDetectedLanguage,
     },
 
     interpolation: {
@@ -194,11 +212,8 @@ export function getCurrentLanguage(): SupportedLanguage {
     return lang
   }
   // Handle Chinese variants
-  if (lang.startsWith('zh')) {
-    return lang.includes('TW') || lang.includes('HK') || lang.includes('Hant')
-      ? 'zh-Hant'
-      : 'zh-Hans'
-  }
+  const normalized = normalizeDetectedLanguage(lang)
+  if (isSupportedLanguage(normalized)) return normalized
   return 'en'
 }
 

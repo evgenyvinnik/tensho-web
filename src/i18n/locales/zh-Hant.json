@@ -2278,6 +2278,9 @@
     "remaining": "還剩 {{count}}"
   },
   "errors": {
+    "pageNotFound": "找不到頁面",
+    "pageNotFoundDesc": "您要尋找的頁面不存在。",
+    "statusCode": "錯誤 {{status}}",
     "failedToLoad": "元件載入失敗",
     "stackTrace": "堆疊追蹤：",
     "componentStack": "元件堆疊：",

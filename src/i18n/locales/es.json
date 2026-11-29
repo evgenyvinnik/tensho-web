@@ -2278,6 +2278,9 @@
     "remaining": "quedan {{count}}"
   },
   "errors": {
+    "pageNotFound": "Página no encontrada",
+    "pageNotFoundDesc": "La página que buscas no existe.",
+    "statusCode": "Error {{status}}",
     "failedToLoad": "Error al cargar el componente",
     "stackTrace": "Traza de pila:",
     "componentStack": "Pila de componentes:",

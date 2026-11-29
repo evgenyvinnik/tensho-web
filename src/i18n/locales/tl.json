@@ -2837,6 +2837,9 @@
     "remaining": "{{count}} ang natitira"
   },
   "errors": {
+    "pageNotFound": "Hindi Natagpuan ang Pahina",
+    "pageNotFoundDesc": "Wala ang pahinang hinahanap mo.",
+    "statusCode": "Error {{status}}",
     "failedToLoad": "Nabigong i-load ang component",
     "stackTrace": "Stack trace:",
     "componentStack": "Component stack:",

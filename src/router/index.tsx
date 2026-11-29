@@ -143,6 +143,7 @@ export function RootRedirect() {
  */
 export function RouteErrorBoundary() {
   const error = useRouteError()
+  const { t } = useTranslation()
 
   if (error instanceof ScreenDownloadError) {
     return <ScreenDownloadFallback error={error} />
@@ -157,12 +158,14 @@ export function RouteErrorBoundary() {
             <ControlIcon name="compass" size={64} />
           </div>
           <h1 className="text-3xl font-bold text-[var(--color-golden-yellow)] mb-3">
-            {error.status === 404 ? 'Page Not Found' : `Error ${error.status}`}
+            {error.status === 404
+              ? t('errors.pageNotFound')
+              : t('errors.statusCode', { status: error.status })}
           </h1>
           <p className="text-[var(--color-beige-white)] mb-6">
             {error.status === 404
-              ? "The page you're looking for doesn't exist."
-              : error.statusText || 'Something went wrong.'}
+              ? t('errors.pageNotFoundDesc')
+              : t('errors.somethingWentWrong')}
           </p>
           <button
             onClick={() => (window.location.href = APP_BASE_URL)}
@@ -170,7 +173,7 @@ export function RouteErrorBoundary() {
                        text-white font-bold rounded-lg transition-all hover:scale-105
                        border-2 border-[var(--color-golden-yellow)]"
           >
-            Go to Menu
+            {t('errors.goHome')}
           </button>
         </div>
       </div>

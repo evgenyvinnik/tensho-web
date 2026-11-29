@@ -2837,6 +2837,9 @@
     "remaining": "{{count}} kaldı"
   },
   "errors": {
+    "pageNotFound": "Sayfa Bulunamadı",
+    "pageNotFoundDesc": "Aradığınız sayfa mevcut değil.",
+    "statusCode": "Hata {{status}}",
     "failedToLoad": "Bileşen yüklenemedi",
     "stackTrace": "Yığın izi:",
     "componentStack": "Bileşen yığını:",
