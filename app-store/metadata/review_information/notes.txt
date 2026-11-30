@@ -1,5 +1,25 @@
-Tensho is an offline, single-player mahjong strategy game. A reviewer can play the full game immediately after installation.
+Tensho is an offline, single-player mahjong strategy game. The answers below follow the numbered items in App Review's message of November 29, 2026.
 
-Tap New Run on the main menu. Dismiss any starting Decree reveals, then tap tiles in the rack to move them onto the table. Select a pair, a triplet, or three consecutive numbered tiles of one suit and tap Play Hand. The preview shows the points for the selection. Reach the round target to enter the Tea House, where earned Gold buys upgrades for the next round.
+1. Screen recording
+The attached recording was captured on an iPhone 16e running iOS 27.2.1, with the submitted build 1.0.261129 (261129.1). It begins on Tensho's main menu and shows a typical session: New Run, scoring plays, clearing the Small and Large rounds, shopping in the Tea House and reaching the Boss round. Back on the main menu it opens the Codex, Settings (including Credits and the Privacy Policy) and the Collection. Tensho has no account registration, login, user-generated content or paid content, so the recording has none of those flows.
 
-The Codex on the main menu explains the patterns. Runs and settings are saved on the device. All Gold, packs and upgrades are earned or spent within gameplay. The app has no accounts, advertising, in-app purchases, cash prizes or real-money wagering.
+2. Purpose and target audience
+Tensho turns mahjong tiles and patterns into a short-session strategy game. Each round the player builds scoring groups (pairs, sequences of three numbered tiles, triplets) from a rack of tiles to reach a target score, then chooses upgrades between rounds. It is for players who enjoy strategy and puzzle games, from mahjong fans to people who have never played; the in-game Codex teaches the patterns during play. It offers a quick, replayable strategy game with no ads, purchases or account.
+
+3. Setup and main features
+No setup, login or sample files are needed. The full game is available right after installation and works offline.
+- Tap New Run on the main menu. Dismiss any starting Decree reveals.
+- Tap tiles in the rack to move them onto the table. Select a pair, a triplet, or three consecutive numbered tiles of one suit and tap Play hand. The preview shows the points for the selection.
+- REDRAW sends the selected tiles to the river and draws new ones. Each round has a fixed number of Turns.
+- Reach the round target to enter the Tea House, where Gold earned in the run buys upgrades for the next round.
+- The Codex on the main menu explains every pattern. Settings holds sound, language, Credits and the Privacy Policy.
+Runs and settings are saved on the device.
+
+4. External services
+None. Tensho uses no server, SDK, analytics, advertising, authentication, payment processor or AI service. All game content is bundled in the app. The only links that leave the app are in Settings, and they open in the browser: the Privacy Policy (https://tensho.app/privacy/) and, under Credits, the pages of the sound packs and their license.
+
+5. Regional differences
+The app works the same in every region where it is offered. Only the interface language changes, following the device's language setting (13 languages).
+
+6. Regulated industries and third-party material
+Not applicable. Tensho is not in a regulated industry and uses no third-party trademarks or characters. Mahjong is a traditional game. The music and sound effects are used under licenses that allow their use in the app: the sound effects come from Kenney's CC0 packs and are credited under Settings > Credits, and the music tracks are licensed from their publishers. All Gold, packs and upgrades are earned and spent within gameplay; there are no in-app purchases, cash prizes or real-money wagering.
