@@ -19,6 +19,7 @@ import { installFloraRevealQueue } from './game/floraRevealQueue'
 import { installDecreeRevealQueue } from './game/decreeRevealQueue'
 import { installOrbRevealQueue } from './game/orbRevealQueue'
 import { nativePlatform } from './native/nativePlatform'
+import { IS_APP_CLIP } from './native/appClipAgent'
 
 // Install persisted Archive, lifetime progression, and achievement tracking
 // before any run can emit gameplay events.
@@ -76,4 +77,14 @@ if (import.meta.env.MODE === 'native') {
   void import('./native/androidBack')
     .then(({ handleBackButton }) => handleBackButton())
     .catch((error: unknown) => console.warn('Back button unavailable', error))
+  // The iPhone and iPad app has Game Center. The App Clip cannot use it, so
+  // it offers the full game instead.
+  if (nativePlatform() === 'ios')
+    void (
+      IS_APP_CLIP
+        ? import('./native/appClip').then(({ startAppClip }) => startAppClip())
+        : import('./native/gameCenter').then(({ startGameCenter }) =>
+            startGameCenter()
+          )
+    ).catch((error: unknown) => console.warn('Game Center unavailable', error))
 }

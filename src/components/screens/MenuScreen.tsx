@@ -33,6 +33,7 @@ import { useAppNavigation, ROUTES } from '../../router'
 import type { AudioTrack } from '../../utils/assets'
 import { VolumeMutedIcon } from '../ui/Icons'
 import { ControlIcon } from '../ui/ControlIcon'
+import { IS_APP_CLIP } from '../../native/appClipAgent'
 import { PavilionPageIcon } from '../ui/PavilionIcon'
 
 // Create animated components for React 19 compatibility
@@ -598,25 +599,27 @@ export function MenuScreen() {
                 </NeonButton>
               </div>
 
-              {/* Audio indicator */}
-              <div className="mt-1 flex items-center gap-3 text-[var(--color-beige-white)]">
-                <button
-                  onClick={() => audio.toggle()}
-                  className="p-3 rounded-full bg-[var(--color-dark-forest)] hover:bg-[var(--color-forest-green)]
+              {/* Audio indicator. The App Clip ships without music. */}
+              {!IS_APP_CLIP && (
+                <div className="mt-1 flex items-center gap-3 text-[var(--color-beige-white)]">
+                  <button
+                    onClick={() => audio.toggle()}
+                    className="p-3 rounded-full bg-[var(--color-dark-forest)] hover:bg-[var(--color-forest-green)]
                          transition-all duration-200 border-2 border-[var(--color-saddle-brown)]
                          hover:border-[var(--color-metallic-gold)] hover:scale-110 active:scale-95"
-                  aria-label={t('accessibility.toggleMusic')}
-                >
-                  {audio.isMuted ? (
-                    <VolumeMutedIcon size={24} />
-                  ) : (
-                    <ControlIcon name="sound" size={24} />
-                  )}
-                </button>
-                <span className="text-sm opacity-60 font-ui">
-                  {audio.isMuted ? t('menu.musicOff') : t('menu.musicOn')}
-                </span>
-              </div>
+                    aria-label={t('accessibility.toggleMusic')}
+                  >
+                    {audio.isMuted ? (
+                      <VolumeMutedIcon size={24} />
+                    ) : (
+                      <ControlIcon name="sound" size={24} />
+                    )}
+                  </button>
+                  <span className="text-sm opacity-60 font-ui">
+                    {audio.isMuted ? t('menu.musicOff') : t('menu.musicOn')}
+                  </span>
+                </div>
+              )}
 
               {/* Version */}
               <span className="text-[var(--color-metallic-gold)] text-xs opacity-50">

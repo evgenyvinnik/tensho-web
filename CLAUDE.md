@@ -51,6 +51,15 @@ For top spacing, use `var(--safe-top)` and not `env(safe-area-inset-top)`: on
 iPhones with a notch or Dynamic Island, the app adds room below the camera
 (`src/index.css`). The game is free and shows no ads anywhere: no ad SDK, no
 tracking prompt, no consent form. See `docs/ANDROID_RELEASE.md` for Google Play.
+The iOS app reports achievements and two leaderboards to Game Center
+(`GameCenterPlugin.swift`, `src/native/gameCenter.ts`; IDs are
+`com.evgenyvinnik.tensho.achievement.<id>` and never change once shipped). It
+embeds an App Clip (`ios/App/AppClip`, bundle `com.evgenyvinnik.tensho.Clip`,
+iOS 17+) built from the same sources with `APP_CLIP`: its build phase copies
+the web layer without music to stay under 100 MB, it tags its user agent
+(`src/native/appClipAgent.ts`), hides the music controls and offers the full
+game through SKOverlay. `scripts/compose-store-creatives.mjs` renders the
+store header, search and App Clip card art and the Game Center images.
 
 ## Testing
 

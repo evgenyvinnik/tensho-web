@@ -17,6 +17,7 @@ import {
 } from '../config/audioDefinitions'
 import { eventBus, type GameEvent } from '../game/EventBus'
 import { IS_NATIVE_APP } from '../native/nativeStorage'
+import { IS_APP_CLIP } from '../native/appClipAgent'
 
 interface Voice {
   element: HTMLAudioElement
@@ -272,6 +273,8 @@ export class AudioSystem {
 
   private canPlayMusic() {
     return (
+      // The App Clip leaves the music out to stay small.
+      !IS_APP_CLIP &&
       this.state.isInitialized &&
       this.unlocked &&
       this.musicWanted &&

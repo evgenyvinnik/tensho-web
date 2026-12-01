@@ -39,6 +39,7 @@ function downloadBackup(raw: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 import { LanguageSelector } from '../ui/LanguageSelector'
+import { IS_APP_CLIP } from '../../native/appClipAgent'
 import { ConfirmPopup, AlertPopup } from '../ui/Popup'
 
 /**
@@ -128,20 +129,25 @@ export function SettingsScreen() {
             <ControlIcon name="sound" size={36} /> {t('settings.audio')}
           </h2>
 
-          <Slider
-            label={t('settings.musicVolume')}
-            value={Math.round(musicVolume * 100)}
-            onChange={(v) => setMusicVolume(v / 100)}
-            disabled={!musicEnabled}
-          />
+          {/* The App Clip ships without music. */}
+          {!IS_APP_CLIP && (
+            <>
+              <Slider
+                label={t('settings.musicVolume')}
+                value={Math.round(musicVolume * 100)}
+                onChange={(v) => setMusicVolume(v / 100)}
+                disabled={!musicEnabled}
+              />
 
-          <Toggle
-            label={t('settings.muteMusic')}
-            checked={!musicEnabled}
-            onChange={toggleMusic}
-          />
+              <Toggle
+                label={t('settings.muteMusic')}
+                checked={!musicEnabled}
+                onChange={toggleMusic}
+              />
 
-          <div className="border-t border-[var(--color-forest-green)] my-2" />
+              <div className="border-t border-[var(--color-forest-green)] my-2" />
+            </>
+          )}
 
           <Slider
             label={t('settings.sfxVolume')}
